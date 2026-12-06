@@ -1,0 +1,633 @@
+{
+  "sections": [
+    {
+      "index": 0,
+      "page_width_in": 8.27,
+      "page_height_in": 11.69,
+      "top_margin_in": 1.0,
+      "bottom_margin_in": 1.0,
+      "left_margin_in": 1.0,
+      "right_margin_in": 1.0,
+      "different_first_page_header_footer": false,
+      "header": [],
+      "footer": []
+    }
+  ],
+  "styles": [
+    "Normal",
+    "Heading 1",
+    "Heading 2",
+    "Heading 3",
+    "Heading 4",
+    "Heading 5",
+    "Heading 6",
+    "Heading 7",
+    "Heading 8",
+    "Heading 9",
+    "Default Paragraph Font",
+    "Normal Table",
+    "No List",
+    "Heading 1 Char",
+    "Heading 2 Char",
+    "Heading 3 Char",
+    "Heading 4 Char",
+    "Heading 5 Char",
+    "Heading 6 Char",
+    "Heading 7 Char",
+    "Heading 8 Char",
+    "Heading 9 Char",
+    "Title",
+    "Title Char",
+    "Subtitle",
+    "Subtitle Char",
+    "Quote",
+    "Quote Char",
+    "List Paragraph",
+    "Intense Emphasis",
+    "Intense Quote",
+    "Intense Quote Char",
+    "Intense Reference",
+    "Table Grid",
+    "Header",
+    "Header Char",
+    "Footer",
+    "Footer Char"
+  ],
+  "paragraphs": [
+    {
+      "index": 0,
+      "style": "Normal",
+      "alignment": "CENTER (1)",
+      "text": "Activity Based Assessment Report",
+      "runs": [
+        {
+          "text": "Activity Based Assessment ",
+          "bold": true,
+          "italic": null,
+          "font_name": "Times New Roman",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": "Report",
+          "bold": true,
+          "italic": null,
+          "font_name": "Times New Roman",
+          "font_size_pt": 16.0
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "style": "Normal",
+      "alignment": "CENTER (1)",
+      "text": "AY: 2026-27",
+      "runs": [
+        {
+          "text": "AY: 202",
+          "bold": true,
+          "italic": null,
+          "font_name": "Times New Roman",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": "6",
+          "bold": true,
+          "italic": null,
+          "font_name": "Times New Roman",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": "-2",
+          "bold": true,
+          "italic": null,
+          "font_name": "Times New Roman",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": "7",
+          "bold": true,
+          "italic": null,
+          "font_name": "Times New Roman",
+          "font_size_pt": 16.0
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "style": "Normal",
+      "alignment": "None",
+      "text": "Problem/Topic Statement:",
+      "runs": [
+        {
+          "text": "Problem",
+          "bold": true,
+          "italic": null,
+          "font_name": "Times New Roman",
+          "font_size_pt": 14.0
+        },
+        {
+          "text": "/Topic",
+          "bold": true,
+          "italic": null,
+          "font_name": "Times New Roman",
+          "font_size_pt": 14.0
+        },
+        {
+          "text": " Statement:",
+          "bold": true,
+          "italic": null,
+          "font_name": "Times New Roman",
+          "font_size_pt": 14.0
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "style": "Normal",
+      "alignment": "None",
+      "text": "Team Members:",
+      "runs": [
+        {
+          "text": "Team Members:",
+          "bold": true,
+          "italic": null,
+          "font_name": "Times New Roman",
+          "font_size_pt": 14.0
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "style": "Normal",
+      "alignment": "None",
+      "text": "MARKS ALLOTED:",
+      "runs": [
+        {
+          "text": "MARKS ALLOTED:",
+          "bold": true,
+          "italic": null,
+          "font_name": "Times New Roman",
+          "font_size_pt": 14.0
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "style": "Normal",
+      "alignment": "None",
+      "text": "Remarks:",
+      "runs": [
+        {
+          "text": "Remarks:",
+          "bold": null,
+          "italic": null,
+          "font_name": "Times New Roman",
+          "font_size_pt": 14.0
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "style": "Normal",
+      "alignment": "CENTER (1)",
+      "text": "Submitted To:",
+      "runs": [
+        {
+          "text": "Submitted To:",
+          "bold": true,
+          "italic": null,
+          "font_name": "Times New Roman",
+          "font_size_pt": 14.0
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "style": "Normal",
+      "alignment": "CENTER (1)",
+      "text": "Prof. Kotreshi SN",
+      "runs": [
+        {
+          "text": "Prof. ",
+          "bold": true,
+          "italic": null,
+          "font_name": "Times New Roman",
+          "font_size_pt": 14.0
+        },
+        {
+          "text": "Kotreshi SN",
+          "bold": true,
+          "italic": null,
+          "font_name": "Times New Roman",
+          "font_size_pt": 14.0
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "style": "Normal",
+      "alignment": "CENTER (1)",
+      "text": "Sr. Assistant Professor",
+      "runs": [
+        {
+          "text": "Sr. ",
+          "bold": true,
+          "italic": null,
+          "font_name": "Times New Roman",
+          "font_size_pt": 14.0
+        },
+        {
+          "text": "Assistant Professor",
+          "bold": true,
+          "italic": null,
+          "font_name": "Times New Roman",
+          "font_size_pt": 14.0
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "style": "Normal",
+      "alignment": "CENTER (1)",
+      "text": "2026-27",
+      "runs": [
+        {
+          "text": "202",
+          "bold": true,
+          "italic": null,
+          "font_name": "Times New Roman",
+          "font_size_pt": 14.0
+        },
+        {
+          "text": "6",
+          "bold": true,
+          "italic": null,
+          "font_name": "Times New Roman",
+          "font_size_pt": 14.0
+        },
+        {
+          "text": "-2",
+          "bold": true,
+          "italic": null,
+          "font_name": "Times New Roman",
+          "font_size_pt": 14.0
+        },
+        {
+          "text": "7",
+          "bold": true,
+          "italic": null,
+          "font_name": "Times New Roman",
+          "font_size_pt": 14.0
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "style": "Normal",
+      "alignment": "CENTER (1)",
+      "text": "????Type your Experiment Title here ???",
+      "runs": [
+        {
+          "text": "????Type your Experiment Title here ???",
+          "bold": true,
+          "italic": null,
+          "font_name": null,
+          "font_size_pt": 18.0
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "style": "Normal",
+      "alignment": "None",
+      "text": "Abstract:",
+      "runs": [
+        {
+          "text": "Abstract",
+          "bold": true,
+          "italic": null,
+          "font_name": null,
+          "font_size_pt": 16.0
+        },
+        {
+          "text": ":",
+          "bold": null,
+          "italic": null,
+          "font_name": null,
+          "font_size_pt": 16.0
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "style": "Normal",
+      "alignment": "None",
+      "text": "????Give a brief intro about the experiment",
+      "runs": [
+        {
+          "text": "????Give a brief intro about the experiment",
+          "bold": null,
+          "italic": null,
+          "font_name": null,
+          "font_size_pt": 16.0
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "style": "Normal",
+      "alignment": "CENTER (1)",
+      "text": "Methodology",
+      "runs": [
+        {
+          "text": "Methodology",
+          "bold": true,
+          "italic": null,
+          "font_name": null,
+          "font_size_pt": 16.0
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "style": "Normal",
+      "alignment": "None",
+      "text": "Give a brief introduction on the methodology used",
+      "runs": [
+        {
+          "text": "Give a brief introduction on the ",
+          "bold": null,
+          "italic": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "methodology ",
+          "bold": null,
+          "italic": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "used",
+          "bold": null,
+          "italic": null,
+          "font_name": null,
+          "font_size_pt": null
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "style": "Normal",
+      "alignment": "CENTER (1)",
+      "text": "Code",
+      "runs": [
+        {
+          "text": "Code",
+          "bold": true,
+          "italic": null,
+          "font_name": null,
+          "font_size_pt": 16.0
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "style": "Normal",
+      "alignment": "None",
+      "text": "Paste your code or snapshot of code here",
+      "runs": [
+        {
+          "text": "Paste your code or snapshot of code here",
+          "bold": null,
+          "italic": null,
+          "font_name": null,
+          "font_size_pt": null
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "style": "Normal",
+      "alignment": "CENTER (1)",
+      "text": "Results",
+      "runs": [
+        {
+          "text": "Results",
+          "bold": true,
+          "italic": null,
+          "font_name": null,
+          "font_size_pt": 16.0
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "style": "Normal",
+      "alignment": "None",
+      "text": "Paste the snapshot of results and GUI here",
+      "runs": [
+        {
+          "text": "Paste the snapshot of results",
+          "bold": null,
+          "italic": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": " and GUI",
+          "bold": null,
+          "italic": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": " here",
+          "bold": null,
+          "italic": null,
+          "font_name": null,
+          "font_size_pt": null
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "style": "Normal",
+      "alignment": "CENTER (1)",
+      "text": "Observations",
+      "runs": [
+        {
+          "text": "Observations",
+          "bold": true,
+          "italic": null,
+          "font_name": null,
+          "font_size_pt": 16.0
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "style": "Normal",
+      "alignment": "None",
+      "text": "Discuss the observations made from results obtained here",
+      "runs": [
+        {
+          "text": "Discuss the observations made from results obtained here",
+          "bold": null,
+          "italic": null,
+          "font_name": null,
+          "font_size_pt": null
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "style": "Normal",
+      "alignment": "CENTER (1)",
+      "text": "SDG MAPPING",
+      "runs": [
+        {
+          "text": "SDG MAPPING",
+          "bold": true,
+          "italic": null,
+          "font_name": null,
+          "font_size_pt": 16.0
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "style": "Normal",
+      "alignment": "None",
+      "text": "Discuss the SDG that is mapped to the give problem statement and justify the mapping. ",
+      "runs": [
+        {
+          "text": "Discuss the SDG that ",
+          "bold": null,
+          "italic": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "is",
+          "bold": null,
+          "italic": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": " mapped to the give ",
+          "bold": null,
+          "italic": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "problem statement ",
+          "bold": null,
+          "italic": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "and justify the mapping. ",
+          "bold": null,
+          "italic": null,
+          "font_name": null,
+          "font_size_pt": null
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "style": "Table Grid",
+      "num_rows": 2,
+      "num_cols": 4,
+      "sample_rows": [
+        [
+          "Course Code:",
+          "BISCR504",
+          "Semester:",
+          "5"
+        ],
+        [
+          "Course Name:",
+          "Cryptography and Network Security",
+          "Section:",
+          "A"
+        ]
+      ]
+    },
+    {
+      "index": 1,
+      "style": "Table Grid",
+      "num_rows": 4,
+      "num_cols": 3,
+      "sample_rows": [
+        [
+          "Sl No",
+          "USN",
+          "Name"
+        ],
+        [
+          "1",
+          "????",
+          "????"
+        ],
+        [
+          "2",
+          "????",
+          "????"
+        ],
+        [
+          "3",
+          "????",
+          "????"
+        ]
+      ]
+    },
+    {
+      "index": 2,
+      "style": "Normal Table",
+      "num_rows": 4,
+      "num_cols": 6,
+      "sample_rows": [
+        [
+          "USN",
+          "PO3\n(3 marks)",
+          "PO5\n(3 marks)",
+          "PO7\n(2 marks)",
+          "PO8\n(2 marks)",
+          "Total"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ]
+    }
+  ]
+}
