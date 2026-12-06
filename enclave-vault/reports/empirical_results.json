@@ -1,0 +1,205 @@
+{
+  "generated_at": "2026-12-06T06:01:13.457396+00:00",
+  "benchmarks": [
+    {
+      "size_label": "10 KB",
+      "size_bytes": 10240,
+      "aes_ms": 0.059,
+      "des_ms": 0.353,
+      "dh_ms": 10.843,
+      "rsa_wrap_ms": 0.087,
+      "elgamal_sign_ms": 0.163,
+      "elgamal_verify_ms": 0.229,
+      "aes_throughput_mbps": 165.52,
+      "des_throughput_mbps": 27.66,
+      "aes_entropy": 7.983242,
+      "des_entropy": 7.982208,
+      "aes_avalanche": 50.1094,
+      "des_avalanche": 49.7411,
+      "sha256_avalanche": 48.8281
+    },
+    {
+      "size_label": "50 KB",
+      "size_bytes": 51200,
+      "aes_ms": 0.087,
+      "des_ms": 1.327,
+      "dh_ms": 11.75,
+      "rsa_wrap_ms": 0.089,
+      "elgamal_sign_ms": 0.127,
+      "elgamal_verify_ms": 0.23,
+      "aes_throughput_mbps": 561.24,
+      "des_throughput_mbps": 36.8,
+      "aes_entropy": 7.996393,
+      "des_entropy": 7.996642,
+      "aes_avalanche": 50.0304,
+      "des_avalanche": 50.2223,
+      "sha256_avalanche": 44.9219
+    },
+    {
+      "size_label": "250 KB",
+      "size_bytes": 256000,
+      "aes_ms": 0.343,
+      "des_ms": 7.456,
+      "dh_ms": 10.664,
+      "rsa_wrap_ms": 0.171,
+      "elgamal_sign_ms": 0.129,
+      "elgamal_verify_ms": 0.255,
+      "aes_throughput_mbps": 711.78,
+      "des_throughput_mbps": 32.74,
+      "aes_entropy": 7.999377,
+      "des_entropy": 7.999225,
+      "aes_avalanche": 49.8936,
+      "des_avalanche": 50.0761,
+      "sha256_avalanche": 50.0
+    },
+    {
+      "size_label": "1 MB",
+      "size_bytes": 1048576,
+      "aes_ms": 1.349,
+      "des_ms": 29.99,
+      "dh_ms": 9.752,
+      "rsa_wrap_ms": 0.194,
+      "elgamal_sign_ms": 0.094,
+      "elgamal_verify_ms": 0.215,
+      "aes_throughput_mbps": 741.29,
+      "des_throughput_mbps": 33.34,
+      "aes_entropy": 7.999827,
+      "des_entropy": 7.999823,
+      "aes_avalanche": 50.2432,
+      "des_avalanche": 50.1827,
+      "sha256_avalanche": 50.0
+    },
+    {
+      "size_label": "5 MB",
+      "size_bytes": 5242880,
+      "aes_ms": 6.383,
+      "des_ms": 140.648,
+      "dh_ms": 12.821,
+      "rsa_wrap_ms": 0.117,
+      "elgamal_sign_ms": 0.114,
+      "elgamal_verify_ms": 0.234,
+      "aes_throughput_mbps": 783.33,
+      "des_throughput_mbps": 35.55,
+      "aes_entropy": 7.999963,
+      "des_entropy": 7.999966,
+      "aes_avalanche": 49.8389,
+      "des_avalanche": 50.0244,
+      "sha256_avalanche": 58.9844
+    }
+  ],
+  "summary": {
+    "avg_aes_ms": 1.644,
+    "avg_des_ms": 35.955,
+    "avg_aes_entropy": 7.9958,
+    "avg_des_entropy": 7.9956,
+    "avg_aes_avalanche": 50.02,
+    "avg_des_avalanche": 50.05,
+    "avg_sha256_avalanche": 50.55,
+    "verified_gates_passed": 7,
+    "verified_gates_total": 7
+  },
+  "elgamal_proof_trace": {
+    "valid": true,
+    "p_hex": "0x8000000000000000000000...",
+    "g": 7,
+    "y_hex": "0x7ba80ad87d3663d2dff469...",
+    "h_hex": "0x1214fc307342e2daebb20e...",
+    "r_hex": "0x166af9a650171ea29a8fe3...",
+    "s_hex": "0x617a17a3a6a5447f5345a0...",
+    "lhs_hex": "0x4a261aa01389871a743dfa...",
+    "rhs_hex": "0x4a261aa01389871a743dfa..."
+  },
+  "rsa_prng_trace": {
+    "modulus_bits": 255,
+    "exponent_e": 65537,
+    "initial_states_sample": [
+      "0x40bef04bdbf7632e...",
+      "0x5c1a514acb3d8054...",
+      "0x6616edbe6951defe...",
+      "0x50a12fd1ace74fc2..."
+    ],
+    "derived_key_sha256": "48b2972b095a69c13fcb5505c280ba25b84a38b96d7a235d813d3ced44e68310"
+  },
+  "security_gates": [
+    {
+      "test_case": "AES-256-CBC + RSA-2048 Unseal",
+      "module": "M2, M5",
+      "expected": "Byte-for-byte plaintext match",
+      "observed": "PASS (VERIFIED)",
+      "passed": true
+    },
+    {
+      "test_case": "1-Bit Disk Tamper on .evlt",
+      "module": "M3, M5",
+      "expected": "Abort at HMAC-SHA256 gate",
+      "observed": "PASS (TAMPER_BLOCKED)",
+      "passed": true
+    },
+    {
+      "test_case": "Unauthenticated DH + Mallory MITM",
+      "module": "M2",
+      "expected": "Channel compromised",
+      "observed": "PASS (COMPROMISED)",
+      "passed": true
+    },
+    {
+      "test_case": "X.509 + ElGamal Auth DH + MITM",
+      "module": "M2, M3, M4",
+      "expected": "MITM blocked at sig check",
+      "observed": "PASS (MITM_BLOCKED)",
+      "passed": true
+    },
+    {
+      "test_case": "Expired Kerberos Ticket Rejection",
+      "module": "M4",
+      "expected": "TICKET_EXPIRED",
+      "observed": "TICKET_EXPIRED",
+      "passed": true
+    },
+    {
+      "test_case": "Revoked Kerberos Ticket Rejection",
+      "module": "M4",
+      "expected": "TICKET_REVOKED",
+      "observed": "TICKET_REVOKED",
+      "passed": true
+    },
+    {
+      "test_case": "ElGamal Forged Message Rejection",
+      "module": "M3",
+      "expected": "valid == False",
+      "observed": "PASS (REJECTED)",
+      "passed": true
+    }
+  ],
+  "sample_evlt_redacted": {
+    "header": {
+      "version": "EVLT-1.0",
+      "file_id": "FILE-A101",
+      "room_id": "ROOM-04",
+      "filename": "SeriesA_TermSheet.pdf",
+      "mime_type": "application/pdf",
+      "size_bytes": 18432,
+      "cipher": "AES-256-CBC",
+      "key_exchange": "RSA-2048-OAEP",
+      "prng_mode": "CSPRNG",
+      "sender_cert_serial": "5BD120615934CCB508CAED27F8EA4874EAF2CB2F",
+      "timestamp_utc": "2026-12-06T06:01:12.581783+00:00"
+    },
+    "esp_payload": {
+      "iv_hex": "87b03354d1b8fb7b81adb44245a64211",
+      "wrapped_dek_hex": "1364f9f2cde63b442f6fc6f6701511aa0c1ca48b9c762bf38eeb1abeffc5bbc2...(512 hex chars)",
+      "ciphertext_b64": "S49g0RV5ymVWWPAgtlv3UiTOTOm5r7X+C0aIxwlTQXf5ZjFzy5RHuMxJpsUhQVWf...(truncated)"
+    },
+    "auth_trailer": {
+      "plaintext_sha256": "a69b0ddc1752e7ee128888b874c72ff472a31c1814b153002a0b2b978ad90fe4",
+      "hmac_sha256": "f73ec1c635af3a7170c792138c2a02f5869c17a6d91495408b65e00289746b4a",
+      "elgamal_signature": {
+        "r": "0x166af9a650171ea29a8fe392fbab0457ab0e7701afbfc19329fc0f1ea014f323",
+        "s": "0x617a17a3a6a5447f5345a063c8d3168bc0ad4f0ffdd1d73498ebcded3b50e35",
+        "p": "0x800000000000000000000000000000000000000000000000000000000eb7b44f",
+        "g": "0x7",
+        "h": "0x1214fc307342e2daebb20e05ba35d53d4a85f4a40b4ca2db8d8308066feb81c3"
+      }
+    }
+  }
+}
