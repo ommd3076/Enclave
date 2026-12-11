@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/api/client.ts","./src/components/sealfilemodal.tsx","./src/components/sidebar.tsx","./src/components/topbar.tsx","./src/pages/dhhandshake.tsx","./src/pages/dashboard.tsx","./src/pages/dealrooms.tsx","./src/pages/otherpages.tsx"],"version":"5.7.3"}
