@@ -157,3 +157,30 @@ def test_m5_evlt_pack_unpack_and_1bit_disk_tamper():
         restore_clean_copy(evlt_path)
         recovered2, _ = unpack_evlt_container(evlt_path, priv_pem, e_pub, cert_valid=True, ticket_valid=True)
         assert recovered2 == plaintext
+
+
+def test_security_edge_cases_and_malformed_inputs():
+    # Malformed ElGamal signatures must fail closed without raising ValueError/KeyError
+    _, pub = generate_elgamal_keypair()
+    assert elgamal_verify(b"msg", {"r": "not-hex", "s": "1"}, pub)["valid"] is False
+    assert elgamal_verify(b"msg", {}, pub)["valid"] is False
+    assert elgamal_verify(b"msg", None, pub)["valid"] is False  # type: ignore[arg-type]
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        pki = LocalPKI(tmpdir)
+        # Path traversal characters in email local part are sanitized inside certs_dir
+        info = pki.issue_user_certificate("Traversal Test", "../../escape@example.com")
+        assert info["issuer"] == "ENCLAVE ROOT CA"
+        assert os.path.exists(os.path.join(tmpdir, "escape.cert.pem"))
+        assert pki.verify_certificate_pem("not-a-valid-pem")["valid"] is False
+
+        with pytest.raises(ValueError, match="Invalid email"):
+            pki.issue_user_certificate("Empty", "...@example.com")
+
+        # Empty ciphertext tamper simulation must raise ValueError instead of IndexError
+        import json as _json
+        empty_evlt = os.path.join(tmpdir, "empty.evlt")
+        with open(empty_evlt, "w", encoding="utf-8") as f:
+            _json.dump({"esp_payload": {"ciphertext_b64": ""}}, f)
+        with pytest.raises(ValueError, match="empty ciphertext"):
+            simulate_disk_tamper(empty_evlt)

@@ -7,6 +7,7 @@ import datetime
 import hashlib
 import json
 import os
+import re
 import secrets
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, padding as sym_padding, serialization
@@ -58,9 +59,15 @@ class LocalPKI:
 
     def issue_user_certificate(self, common_name: str, email: str, org: str = "ENCLAVE Member") -> dict:
         """Issue an X.509 v3 certificate signed by ENCLAVE ROOT CA."""
-        safe_name = email.split("@")[0].replace(".", "_")
-        cert_path = os.path.join(self.certs_dir, f"{safe_name}.cert.pem")
-        key_path = os.path.join(self.certs_dir, f"{safe_name}.key.pem")
+        local_part = email.split("@")[0] if isinstance(email, str) else ""
+        safe_name = re.sub(r"[^a-zA-Z0-9_-]", "_", local_part).strip("_")
+        if not safe_name:
+            raise ValueError("Invalid email address for certificate filename.")
+        certs_root = os.path.realpath(self.certs_dir)
+        cert_path = os.path.realpath(os.path.join(certs_root, f"{safe_name}.cert.pem"))
+        key_path = os.path.realpath(os.path.join(certs_root, f"{safe_name}.key.pem"))
+        if os.path.commonpath([certs_root, cert_path]) != certs_root or os.path.commonpath([certs_root, key_path]) != certs_root:
+            raise ValueError("Certificate output path escapes certificate directory.")
 
         user_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
         subject = x509.Name([
@@ -102,25 +109,35 @@ class LocalPKI:
 
     def verify_certificate_pem(self, cert_pem: str) -> dict:
         """Verify X.509 certificate signature against Root CA and check validity window."""
-        cert = x509.load_pem_x509_certificate(cert_pem.encode())
+        if not isinstance(cert_pem, str) or not cert_pem.strip():
+            return {"serial": None, "signature_valid": False, "within_validity": False, "valid": False, "reason": "INVALID_PEM"}
+        try:
+            cert = x509.load_pem_x509_certificate(cert_pem.encode())
+        except (ValueError, TypeError):
+            return {"serial": None, "signature_valid": False, "within_validity": False, "valid": False, "reason": "INVALID_PEM"}
         now = datetime.datetime.now(datetime.timezone.utc)
         in_window = cert.not_valid_before_utc <= now <= cert.not_valid_after_utc
+        issuer_match = cert.issuer == self.ca_cert.subject
         try:
             from cryptography.hazmat.primitives.asymmetric import padding
-            self.ca_cert.public_key().verify(
-                cert.signature,
-                cert.tbs_certificate_bytes,
-                padding.PKCS1v15(),
-                cert.signature_hash_algorithm,
-            )
-            sig_valid = True
+            if cert.signature_hash_algorithm is None or not issuer_match:
+                sig_valid = False
+            else:
+                self.ca_cert.public_key().verify(
+                    cert.signature,
+                    cert.tbs_certificate_bytes,
+                    padding.PKCS1v15(),
+                    cert.signature_hash_algorithm,
+                )
+                sig_valid = True
         except Exception:
             sig_valid = False
         return {
             "serial": format(cert.serial_number, "x").upper(),
             "signature_valid": sig_valid,
             "within_validity": in_window,
-            "valid": sig_valid and in_window,
+            "issuer_match": issuer_match,
+            "valid": sig_valid and in_window and issuer_match,
         }
 
 
@@ -177,9 +194,15 @@ class KerberosKDC:
 
         if data.get("file_id") != expected_file_id and data.get("file_id") != "*":
             return {"valid": False, "reason": "TICKET_FILE_MISMATCH"}
-        expires = datetime.datetime.fromisoformat(data["expires_at"])
+        try:
+            expires = datetime.datetime.fromisoformat(data["expires_at"])
+            if expires.tzinfo is None:
+                expires = expires.replace(tzinfo=datetime.timezone.utc)
+            max_downloads = int(data.get("max_downloads", 1))
+        except (KeyError, TypeError, ValueError):
+            return {"valid": False, "reason": "TICKET_TAMPERED_OR_INVALID"}
         if datetime.datetime.now(datetime.timezone.utc) > expires:
             return {"valid": False, "reason": "TICKET_EXPIRED"}
-        if downloads_used >= data.get("max_downloads", 1):
+        if downloads_used >= max_downloads:
             return {"valid": False, "reason": "TICKET_QUOTA_EXCEEDED"}
         return {"valid": True, "payload": data}
