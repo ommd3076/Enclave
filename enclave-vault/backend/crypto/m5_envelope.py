@@ -140,6 +140,8 @@ def simulate_disk_tamper(evlt_path: str) -> dict:
     with open(evlt_path, "r", encoding="utf-8") as f:
         env = json.load(f)
     ct = bytearray(base64.b64decode(env["esp_payload"]["ciphertext_b64"]))
+    if not ct:
+        raise ValueError("Cannot tamper empty ciphertext.")
     ct[len(ct) // 2] ^= 0x01
     env["esp_payload"]["ciphertext_b64"] = base64.b64encode(bytes(ct)).decode()
     with open(evlt_path, "w", encoding="utf-8") as f:

@@ -109,10 +109,13 @@ def elgamal_verify(message: bytes, sig: dict, pub_key: dict) -> dict:
     g^H(m) mod p == (y^r * r^s) mod p
     """
     p, g, y = pub_key["p"], pub_key["g"], pub_key["y"]
-    if not sig:
+    if not isinstance(sig, dict):
         return {"valid": False, "reason": "Missing signature"}
-    r = int(sig["r"], 16)
-    s = int(sig["s"], 16)
+    try:
+        r = int(sig["r"], 16)
+        s = int(sig["s"], 16)
+    except (KeyError, TypeError, ValueError):
+        return {"valid": False, "reason": "Malformed signature fields"}
     if not (0 < r < p and 0 <= s < p - 1):
         return {"valid": False, "reason": "Signature bounds check failed"}
     h = int.from_bytes(hashlib.sha256(message).digest(), "big") % (p - 1)
